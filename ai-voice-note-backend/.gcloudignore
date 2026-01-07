@@ -1,0 +1,31 @@
+# This file specifies files that are *not* uploaded to Google Cloud
+# using gcloud. It follows the same syntax as .gitignore
+
+.gcloudignore
+.git
+.gitignore
+node_modules/
+uploads/*
+!uploads/.gitkeep
+*.log
+.env
+.env.local
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+.vscode/
+.idea/
+coverage/
+.nyc_output/
+*.test.js
+test/
+tests/
+__tests__/
+*.md
+!README.md
+documentation/
+scripts/
+postman_*.json
+openapi.yaml

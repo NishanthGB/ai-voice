@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "AI Voice Note Backend - Device ID Auth",
+    "description": "Complete API collection for testing all endpoints with device ID authentication (Production Ready for 10K+ devices)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "deviceId",
+      "value": "test-device-123",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "test-device-123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        },
+        "description": "Check if server is running. No authentication required."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Get Server Info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        },
+        "description": "Get server name, status, and uptime. No authentication required."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Create Session Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"deviceId\": \"test-device-001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/session",
+          "host": ["{{baseUrl}}"],
+          "path": ["session"]
+        },
+        "description": "Generate a JWT session token. No API key required."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Save Note",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-device-id",
+            "value": "{{deviceId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test Note from Postman\",\n  \"transcript\": \"This is a test transcript\",\n  \"corrected_transcript\": \"This is a test transcript.\",\n  \"summary\": \"A test note created via Postman\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/save-note",
+          "host": ["{{baseUrl}}"],
+          "path": ["save-note"]
+        },
+        "description": "Save a new note. Requires device ID authentication."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Get Notes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-device-id",
+            "value": "{{deviceId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/notes",
+          "host": ["{{baseUrl}}"],
+          "path": ["notes"]
+        },
+        "description": "Retrieve all notes for this device. Requires device ID authentication."
+      },
+      "response": []
+    },
+    {
+      "name": "6. Delete Note",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "x-device-id",
+            "value": "{{deviceId}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/note/REPLACE_WITH_NOTE_ID",
+          "host": ["{{baseUrl}}"],
+          "path": ["note", "REPLACE_WITH_NOTE_ID"]
+        },
+        "description": "Delete a specific note by ID. Replace REPLACE_WITH_NOTE_ID with actual note ID. Requires device ID authentication."
+      },
+      "response": []
+    },
+    {
+      "name": "7. Upload Audio (Transcription)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-device-id",
+            "value": "{{deviceId}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/upload",
+          "host": ["{{baseUrl}}"],
+          "path": ["upload"]
+        },
+        "description": "Upload an audio file for transcription using OpenAI Whisper. Requires device ID. Supported formats: mp3, m4a, wav, ogg, flac, webm. Max size: 100MB."
+      },
+      "response": []
+    },
+    {
+      "name": "8. Generate Summary",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-device-id",
+            "value": "{{deviceId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transcript\": \"I need to buy groceries tomorrow morning and call the dentist to schedule an appointment. Also remember to finish the project report by Friday and send it to the team. Then I should review the contract with legal and schedule a follow-up meeting with the client next week.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/summary",
+          "host": ["{{baseUrl}}"],
+          "path": ["summary"]
+        },
+        "description": "Generate an AI summary with title, corrected transcript, and 5-6 action items using GPT-4. Requires device ID and OpenAI API key."
+      },
+      "response": []
+    },
+    {
+      "name": "9. Submit Contact",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-device-id",
+            "value": "{{deviceId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user@example.com\",\n  \"carbonCopy\": \"cc@example.com\",\n  \"subject\": \"Test Contact Form Submission\",\n  \"description\": \"This is a test message submitted from Postman to test the contact endpoint.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/contact",
+          "host": ["{{baseUrl}}"],
+          "path": ["contact"]
+        },
+        "description": "Submit a contact form message. Requires device ID authentication."
+      },
+      "response": []
+    }
+  ]
+}
